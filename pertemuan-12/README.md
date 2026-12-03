@@ -24,3 +24,22 @@ mencakup nominal pembayaran, jenis pembayaran, status verifikasi, keterkaitan pe
 transaksi, perubahan status transaksi, serta penyajian informasi pembayaran.
 Hasil pemeriksaan:
 - Status pengujian: [semua tampil tanpa kendala dan eror].
+B. Memahami Konsep dan Persyaratan Penyelesaian atau Pengembalian Objek Transaksi
+B. Analisis Persyaratan Pengembalian Kendaraan
+P12 mengembangkan proses pengembalian kendaraan setelah transaksi memenuhi persyaratan pembayaran,
+yaitu pembayaran DP dan pelunasan telah diverifikasi valid. Transaksi yang dapat diproses harus
+berstatus `lunas` dan belum pernah dicatat pada tahap pengembalian.
+Proses pengembalian menggunakan tabel `t_sewa`, `t_bayar`, `t_penyewa`, `t_pilih`, `t_mobil`, dan
+`t_kembali`. Data pengembalian dicatat pada tingkat transaksi melalui satu record pada tabel
+`t_kembali`, yang mencakup waktu aktual, kondisi pengembalian, keterangan, dan referensi pembayaran
+pelunasan.
+Kondisi pengembalian terdiri atas `normal`, `terlambat`, dan `rusak`. Pengembalian normal mengubah
+status transaksi menjadi `selesai` dan kendaraan menjadi `tersedia`. Pengembalian terlambat
+mempertahankan status transaksi `lunas` untuk menunggu proses denda pada P13, sedangkan kendaraan
+menjadi `tersedia`. Pengembalian rusak mengubah status transaksi menjadi `selesai` dan seluruh
+kendaraan dalam transaksi menjadi `tidaktersedia`.
+Implementasi direncanakan menggunakan pemisahan tanggung jawab MVC. Model mengelola pengambilan,
+validasi, dan penyimpanan data; Controller menangani permintaan, pengendalian akses, serta alur
+proses; sedangkan View menyajikan informasi dan formulir pengembalian.
+Analisis ini menjadi dasar implementasi pada Bagian C sampai dengan F. Pencatatan denda dan riwayat
+transaksi tidak termasuk ruang lingkup implementasi P12.

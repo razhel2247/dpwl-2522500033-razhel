@@ -43,3 +43,4 @@ validasi, dan penyimpanan data; Controller menangani permintaan, pengendalian ak
 proses; sedangkan View menyajikan informasi dan formulir pengembalian.
 Analisis ini menjadi dasar implementasi pada Bagian C sampai dengan F. Pencatatan denda dan riwayat
 transaksi tidak termasuk ruang lingkup implementasi P12.
+ 

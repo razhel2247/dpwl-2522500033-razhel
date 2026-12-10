@@ -59,3 +59,19 @@ pengembalian, dan denda apabila tersedia.
 Implementasi direncanakan menggunakan pemisahan tanggung jawab MVC. Model mengelola pengambilan,
 validasi, perhitungan, dan penyimpanan data; Controller menangani permintaan, pengendalian akses,
 serta alur proses; sedangkan View menyajikan informasi denda dan riwayat transaksi.
+
+## C. Implementasi Model Denda dan Riwayat Transaksi
+### C.1. Implementasi Model Denda
+Model Denda diimplementasikan pada `application/models/Denda_model.php` menggunakan PHP dan MySQLi.
+File ini menyediakan method untuk:
+- Mengambil daftar pengembalian terlambat yang belum memiliki denda.
+- Mengambil daftar denda yang sudah tercatat.
+- Mengambil detail pengembalian dan detail bukti denda.
+- Mengambil daftar kendaraan dalam transaksi.
+- Membuat kode denda dengan format `FINE/YYYYMMDD/N`.
+- Memproses pencatatan denda menggunakan transaksi basis data.
+Method `prosesDenda()` memvalidasi persyaratan pengembalian dan status transaksi, mencegah
+pencatatan denda ganda, menyimpan data ke tabel `t_denda`, serta memperbarui status transaksi
+menjadi `selesai` dan status kendaraan menjadi `tersedia`.
+Penyimpanan denda dan perubahan status dilakukan dalam satu transaksi basis data. Apabila proses
+mengalami kegagalan, perubahan dibatalkan melalui mekanisme `rollback`.

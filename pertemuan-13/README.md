@@ -174,3 +174,19 @@ diterapkan untuk mengamankan URL sebagai atribut HTML.
 - Menu navigasi dari pertemuan sebelumnya tetap dipertahankan.
 - Pengujian akses dan tampilan halaman dilakukan setelah integrasi View selesai.
 
+### F.1. Membuat View Daftar Denda (`denda.php`)
+Berkas `application/views/admin/denda.php` dibuat sebagai halaman administrasi untuk menampilkan
+pengembalian terlambat yang belum didenda dan pengembalian terlambat yang dendanya sudah tercatat.
+Halaman menampilkan informasi transaksi, penyewa, waktu pengembalian, pembayaran, jumlah kendaraan,
+dan informasi denda. Admin dapat membuka halaman detail untuk memproses denda atau membuka bukti
+denda untuk dicetak.
+View menerima data dari Controller melalui variabel `$daftarDenda`, `$daftarDendaTercatat`, dan
+`$flash`. Proses pengambilan data tetap menjadi tanggung jawab Model, sedangkan View bertugas
+menyajikan data.
+**Verifikasi:**
+- Halaman daftar denda menggunakan template AdminLTE.
+- Daftar pengembalian terlambat dan daftar denda tercatat ditampilkan secara terpisah.
+- Kondisi daftar kosong ditangani.
+- Tautan Detail / Proses dan Cetak Bukti Denda mengarah ke route yang sesuai.
+- Keluaran data diamankan sebelum ditampilkan ke HTML.
+

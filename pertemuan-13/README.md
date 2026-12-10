@@ -162,3 +162,15 @@ untuk mengamankan nilai atribut HTML.
 - Menu-menu dari pertemuan sebelumnya tetap tersedia.
 - Tampilan dan navigasi sidebar tidak mengalami perubahan yang tidak diperlukan.
 
+### E.3. Mengintegrasikan Navigasi Riwayat pada Navbar Penyewa
+Berkas `application/views/templates/navbar.php` dimodifikasi dengan menambahkan menu **Riwayat**
+pada navigasi penyewa.
+Menu diarahkan ke URL `penyewa/riwayat-transaksi` melalui fungsi `site_url()`. Fungsi `e()`
+diterapkan untuk mengamankan URL sebagai atribut HTML.
+**Verifikasi:**
+- Menu Riwayat tersedia pada navbar penyewa.
+- Menu mengarah ke halaman `penyewa/riwayat-transaksi`.
+- Menu hanya ditambahkan pada navigasi penyewa.
+- Menu navigasi dari pertemuan sebelumnya tetap dipertahankan.
+- Pengujian akses dan tampilan halaman dilakukan setelah integrasi View selesai.
+

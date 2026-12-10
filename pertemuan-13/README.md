@@ -210,3 +210,20 @@ sedangkan validasi dan penyimpanan dilakukan oleh Controller dan Model.
 - Formulir mengirimkan data melalui metode POST.
 - Tombol Simpan Denda dan navigasi kembali berfungsi sesuai route yang ditetapkan.
 
+### F.3. Membuat View Cetak Bukti Denda (`denda_cetak.php`)
+Berkas `application/views/admin/denda_cetak.php` dibuat untuk menampilkan bukti pencatatan denda
+keterlambatan yang dapat dicetak oleh admin.
+Dokumen memuat kode denda, kode pengembalian, kode transaksi, identitas penyewa, rincian kendaraan,
+jumlah jam keterlambatan, tarif denda per jam, total denda, dan informasi pelunasan transaksi.
+Total denda dihitung berdasarkan perkalian jumlah jam keterlambatan dengan tarif denda per jam.
+Tampilan cetak diatur menggunakan CSS `@media print` dengan ukuran kertas A4 orientasi potret.
+Navigasi administrasi dan tombol yang tidak diperlukan disembunyikan ketika dokumen dicetak.
+**Verifikasi:**
+- Data denda dan transaksi ditampilkan sesuai kode denda yang dipilih.
+- Identitas penyewa dan rincian kendaraan ditampilkan.
+- Total denda sesuai hasil perhitungan.
+- Informasi pelunasan ditampilkan.
+- Tombol Cetak Bukti Denda menjalankan fasilitas cetak peramban.
+- Tata letak cetak menggunakan ukuran A4 potret.
+- Elemen navigasi tidak ikut tercetak.
+

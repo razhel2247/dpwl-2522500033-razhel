@@ -190,3 +190,23 @@ menyajikan data.
 - Tautan Detail / Proses dan Cetak Bukti Denda mengarah ke route yang sesuai.
 - Keluaran data diamankan sebelum ditampilkan ke HTML.
 
+### F.2. Membuat View Detail dan Proses Denda (`denda_detail.php`)
+Berkas `application/views/admin/denda_detail.php` dibuat untuk menampilkan informasi lengkap
+pengembalian terlambat dan menyediakan formulir pencatatan denda.
+Halaman menampilkan informasi transaksi, penyewa, pembayaran pelunasan, pengembalian kendaraan, dan
+daftar kendaraan dalam transaksi. Admin dapat menentukan jumlah jam keterlambatan serta tarif denda
+per jam sebelum menyimpan pencatatan denda.
+Durasi keterlambatan dihitung berdasarkan waktu pengembalian terjadwal dan aktual. Sistem memberikan
+rekomendasi jumlah jam dengan pembulatan ke atas, tetapi keputusan jumlah jam dan tarif akhir tetap
+berada pada admin.
+Formulir mengirimkan data `telat_jam` dan `tarif_per_jam` menggunakan metode POST ke route
+`admin/denda/proses/{kode_kembali}`. Estimasi total denda diperbarui menggunakan JavaScript,
+sedangkan validasi dan penyimpanan dilakukan oleh Controller dan Model.
+**Verifikasi:**
+- Informasi transaksi, penyewa, pembayaran, dan pengembalian ditampilkan.
+- Daftar kendaraan dalam transaksi ditampilkan.
+- Rekomendasi jumlah jam dan tarif awal ditampilkan.
+- Estimasi total denda berubah ketika input diperbarui.
+- Formulir mengirimkan data melalui metode POST.
+- Tombol Simpan Denda dan navigasi kembali berfungsi sesuai route yang ditetapkan.
+

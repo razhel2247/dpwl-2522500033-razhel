@@ -1,1 +1,16 @@
-# pertemuan-14
+# pertemuan-14 Dasbor Analitik dan Laporan Transaksi Berbasis MVC
+
+A. Validasi Baseline P13
+| Komponen | Hasil Pemeriksaan | Status |
+| --------------------------- | ----------------- | ------ |
+| Sumber artefak P13 | ... | ... |
+| Workspace dan konfigurasi | ... | ... |
+| Struktur aplikasi dan MVC | ... | ... |
+| Koneksi basis data | ... | ... |
+| Tabel dan relasi basis data | ... | ... |
+| Fitur P1–P13 | ... | ... |
+**Temuan dan perbaikan:**
+- ...
+**Status Baseline P13:** [Siap Digunakan / Perlu Perbaikan]
+
+

@@ -143,4 +143,19 @@ Temuan atau perbaikan:
 Controller telah [berhasil/belum berhasil] mengelola permintaan laporan dan keluaran cetak dengan
 menggunakan sumber data serta parameter periode yang sama.
 
+### E.3. Pemeriksaan Route dan Navigasi
 
+Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controller yang sesuai dan navigasi P15 telah terintegrasi dengan struktur menu aplikasi.
+
+| No. | Aspek Pemeriksaan | Hasil Aktual | Status |
+| :--- | :--- | :--- | :--- |
+| 1 | Pemetaan route laporan | Route `admin/laporan/sewa` telah diarahkan ke `Laporan_controller/sewa`. | Sesuai |
+| 2 | Pemanggilan method `sewa()` | Akses URL laporan berhasil mencapai proses pada method `sewa()` tanpa error routing. | Sesuai |
+| 3 | Tautan menu Laporan | Menu Laporan sudah terhubung ke route `admin/laporan/sewa`. | Sesuai |
+| 4 | Tautan menu Dasbor Analitik | Menu Dasbor Analitik sudah mengarah ke route dashboard dengan benar. | Sesuai |
+| 5 | Keberlanjutan route dan menu P1–P14 | Seluruh route dan menu administrasi dari P1–P14 tetap ada dan berfungsi normal. | Sesuai |
+| 6 | Pengendalian akses admin | Akses ke halaman admin tetap terlindungi oleh mekanisme autentikasi aplikasi. | Sesuai |
+
+**Catatan temuan dan perbaikan:**
+
+- Tidak ada kendala; seluruh pemetaan route dan tautan navigasi sudah terintegrasi dengan baik.

@@ -159,3 +159,39 @@ Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controll
 **Catatan temuan dan perbaikan:**
 
 - Tidak ada kendala; seluruh pemetaan route dan tautan navigasi sudah terintegrasi dengan baik.
+
+## F. Pengembangan View Laporan dan Keluaran Cetak
+### F.1. Perubahan View Laporan
+Berkas yang diperbarui:
+`application/views/admin/laporan_sewa.php`
+Perubahan:
+- Menambahkan tombol Cetak Laporan.
+- Meneruskan parameter tanggal mulai dan tanggal selesai ke route cetak.
+- Membuka keluaran cetak pada tab baru.
+### F.2. View Keluaran Cetak
+Berkas baru:
+`application/views/admin/laporan_sewa_cetak.php`
+Informasi yang disajikan:
+- Judul dan periode laporan.
+- Total pembayaran sewa valid.
+- Total denda.
+- Jumlah transaksi.
+- Rincian transaksi penyewaan.
+Teknik pencetakan:
+- CSS @page untuk ukuran dan orientasi kertas.
+- CSS @media print untuk mengatur elemen yang dicetak.
+- window.print() untuk membuka fasilitas pencetakan browser.
+### F.3. Hasil Pengujian
+- Tombol Cetak Laporan: [berhasil/perlu perbaikan].
+- Penerusan parameter periode: [berhasil/perlu perbaikan].
+- Kesesuaian rekapitulasi: [berhasil/perlu perbaikan].
+- Kesesuaian rincian transaksi: [berhasil/perlu perbaikan].
+- Penanganan data kosong: [berhasil/perlu perbaikan].
+- Tampilan pratinjau cetak: [berhasil/perlu perbaikan].
+- Penyimpanan PDF: [berhasil/perlu perbaikan].
+- Pengendalian akses route cetak: [berhasil/perlu perbaikan].
+Temuan atau perbaikan:
+[Isi berdasarkan hasil pengujian.]
+### F.4. Kesimpulan
+View laporan dan keluaran cetak telah [berhasil/belum berhasil] menyajikan data berdasarkan periode
+yang dipilih dengan rekapitulasi dan rincian transaksi yang konsisten.
